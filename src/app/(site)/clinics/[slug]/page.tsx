@@ -1,3 +1,4 @@
+
 // One clinic's page, /clinics/<slug>: example task 2, "book a clinic slot". It shows the clinic, its
 // prices, and the booking form with the time slots that have not started yet and their places left.
 // The checks and the save are in src/tasks/book-slot/ (see its README.md).
@@ -124,6 +125,16 @@ export default async function ClinicPage({ params }: Props) {
             <h2 id="about" className="text-2xl">About the clinic</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
             {/* W5: show the clinic's "What to bring" list here, the same way this page shows its prices below. */}
+            {clinic.whatToBring && clinic.whatToBring.length > 0 && (
+              <>
+                <h3 className="text-xl">What to bring</h3>
+                <ul className="grid max-w-(--container-reading) list-disc gap-1 pl-5">
+                  {clinic.whatToBring.map((row) => (
+                    <li key={row.id ?? row.item}>{row.item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
 
           {repairs.length > 0 && (
@@ -175,3 +186,4 @@ export default async function ClinicPage({ params }: Props) {
     </article>
   )
 }
+
